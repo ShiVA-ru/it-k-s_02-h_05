@@ -1,6 +1,5 @@
-import express, { Express } from "express";
+import { Express } from "express";
 import request from "supertest";
-import { setupApp } from "../../../src/setup-app";
 import { BlogInput } from "../../../src/features/blogs/types/blogs.input.type";
 import { HttpStatus } from "../../../src/core/types/http-statuses.types";
 import { HttpStatusType } from "../../../src/core/types/http-statuses.types";

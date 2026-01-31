@@ -7,7 +7,7 @@ const DEFAULT_SORT_DIRECTION = SortDirection.Desc;
 const DEFAULT_PAGE_NUMBER = 1;
 const DEFAULT_PAGE_SIZE = 10;
 
-export const defaultFilter = {
+export const defaultBlogsFilter = {
   searchTerm: DEFAULT_SEARCH_TERM,
   sortBy: DEFAULT_SORT_BY,
   sortDirection: DEFAULT_SORT_DIRECTION,

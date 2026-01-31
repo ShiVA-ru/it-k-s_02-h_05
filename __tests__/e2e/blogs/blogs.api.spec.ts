@@ -7,12 +7,21 @@ import { BlogView } from "../../../src/features/blogs/types/blogs.view.type";
 import { RouterPath } from "../../../src/core/constants";
 import { ObjectId } from "mongodb";
 import { commonTestManager } from "../utils/common.test-manager";
+import { defaultBlogsFilter } from "../../../src/features/blogs/constants/blogs.default-filter.constants";
+import { Paginator } from "../../../src/core/types/paginator.type";
 
 describe("api tests for /blogs", () => {
   let app: Express;
   let createdEntity1: BlogView;
   let createdEntity2: BlogView;
   const adminToken = blogsTestManager.adminToken;
+  const emptyOutputValue: Paginator<BlogView> = {
+    items: [],
+    pagesCount: 0,
+    pageSize: defaultBlogsFilter.pageSize,
+    totalCount: 0,
+    page: 1,
+  };
 
   beforeAll(async () => {
     app = await commonTestManager.initApp();
@@ -24,7 +33,7 @@ describe("api tests for /blogs", () => {
   });
 
   it("should return 200 and empty array", async () => {
-    await request(app).get(RouterPath.blogs).expect(200, []);
+    await request(app).get(RouterPath.blogs).expect(200, emptyOutputValue);
   });
 
   it("should return 404 if not existing entity", async () => {
@@ -42,7 +51,7 @@ describe("api tests for /blogs", () => {
 
     createdEntity1 = createdEntity;
 
-    await request(app).get(RouterPath.blogs).expect(200, [createdEntity1]);
+    await request(app).get(RouterPath.blogs).expect(200, createdEntity1);
   });
 
   it("should create another entity with correct data", async () => {
