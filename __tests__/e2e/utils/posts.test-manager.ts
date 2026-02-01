@@ -21,7 +21,7 @@ export const postsTestManager = {
       .send(data)
       .expect(expectedStatusCode);
 
-    let createdEntity: PostView | null = null;
+    let createdEntity;
 
     if (expectedStatusCode === HttpStatus.Created) {
       createdEntity = response.body;

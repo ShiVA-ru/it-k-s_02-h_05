@@ -1,21 +1,22 @@
-import { Express } from "express";
+import type { Express } from "express";
 import request from "supertest";
-import { HttpStatus } from "../../../src/core/types/http-statuses.types";
-import { postsTestManager } from "../utils/posts.test-manager";
-import { PostInput } from "../../../src/features/posts/types/posts.input.type";
-import { PostView } from "../../../src/features/posts/types/posts.view.type";
 import { RouterPath } from "../../../src/core/constants";
+import { HttpStatus } from "../../../src/core/types/http-statuses.types";
+import type { BlogInput } from "../../../src/features/blogs/types/blogs.input.type";
+import type { BlogView } from "../../../src/features/blogs/types/blogs.view.type";
+import type { PostInput } from "../../../src/features/posts/types/posts.input.type";
+import type { PostView } from "../../../src/features/posts/types/posts.view.type";
 import { blogsTestManager } from "../utils/blogs.test-manager";
-import { BlogInput } from "../../../src/features/blogs/types/blogs.input.type";
-import { BlogView } from "../../../src/features/blogs/types/blogs.view.type";
 import { commonTestManager } from "../utils/common.test-manager";
+import { postsTestManager } from "../utils/posts.test-manager";
+import { defaultPostsFilter } from "../../../src/features/posts/constants/posts.default-filter.constants";
 
 describe("tests for /posts", () => {
   let app: Express;
-  let createdEntity1: PostView | null = null;
-  let createdEntity2: PostView | null = null;
+  let createdEntity1: PostView;
+  let createdEntity2: PostView;
   let createdBlog: BlogView;
-  const adminToken = postsTestManager.adminToken;
+  // const adminToken = postsTestManager.adminToken;
 
   beforeAll(async () => {
     app = await commonTestManager.initApp();
@@ -49,7 +50,15 @@ describe("tests for /posts", () => {
 
     createdEntity1 = createdEntity;
 
-    await request(app).get(RouterPath.posts).expect(200, [createdEntity1]);
+    await request(app)
+      .get(RouterPath.posts)
+      .expect(200, {
+        items: [createdEntity1],
+        pagesCount: 1,
+        pageSize: defaultPostsFilter.pageSize,
+        totalCount: 1,
+        page: 1,
+      });
   });
 
   it("should create another entity with correct data", async () => {
@@ -66,7 +75,13 @@ describe("tests for /posts", () => {
 
     await request(app)
       .get(RouterPath.posts)
-      .expect(HttpStatus.Ok, [createdEntity1, createdEntity2]);
+      .expect(HttpStatus.Ok, {
+        items: [createdEntity2, createdEntity1],
+        pagesCount: 1,
+        pageSize: defaultPostsFilter.pageSize,
+        totalCount: 2,
+        page: 1,
+      });
   });
 
   // it("shouldn't update entity with incorrect title length less than 1", async () => {

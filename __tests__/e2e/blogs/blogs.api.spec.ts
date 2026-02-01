@@ -1,14 +1,14 @@
-import { Express } from "express";
-import request from "supertest";
-import { HttpStatus } from "../../../src/core/types/http-statuses.types";
-import { blogsTestManager } from "../utils/blogs.test-manager";
-import { BlogInput } from "../../../src/features/blogs/types/blogs.input.type";
-import { BlogView } from "../../../src/features/blogs/types/blogs.view.type";
-import { RouterPath } from "../../../src/core/constants";
+import type { Express } from "express";
 import { ObjectId } from "mongodb";
-import { commonTestManager } from "../utils/common.test-manager";
+import request from "supertest";
+import { RouterPath } from "../../../src/core/constants";
+import { HttpStatus } from "../../../src/core/types/http-statuses.types";
+import type { Paginator } from "../../../src/core/types/paginator.type";
 import { defaultBlogsFilter } from "../../../src/features/blogs/constants/blogs.default-filter.constants";
-import { Paginator } from "../../../src/core/types/paginator.type";
+import type { BlogInput } from "../../../src/features/blogs/types/blogs.input.type";
+import type { BlogView } from "../../../src/features/blogs/types/blogs.view.type";
+import { blogsTestManager } from "../utils/blogs.test-manager";
+import { commonTestManager } from "../utils/common.test-manager";
 
 describe("api tests for /blogs", () => {
   let app: Express;
@@ -51,7 +51,15 @@ describe("api tests for /blogs", () => {
 
     createdEntity1 = createdEntity;
 
-    await request(app).get(RouterPath.blogs).expect(200, createdEntity1);
+    await request(app)
+      .get(RouterPath.blogs)
+      .expect(200, {
+        items: [createdEntity1],
+        pagesCount: 1,
+        pageSize: defaultBlogsFilter.pageSize,
+        totalCount: 1,
+        page: defaultBlogsFilter.pageNumber,
+      });
   });
 
   it("should create another entity with correct data", async () => {
@@ -67,7 +75,13 @@ describe("api tests for /blogs", () => {
 
     await request(app)
       .get(RouterPath.blogs)
-      .expect(HttpStatus.Ok, [createdEntity1, createdEntity2]);
+      .expect(HttpStatus.Ok, {
+        items: [createdEntity2, createdEntity1],
+        pagesCount: 1,
+        pageSize: defaultBlogsFilter.pageSize,
+        totalCount: 2,
+        page: defaultBlogsFilter.pageNumber,
+      });
   });
 
   it("should delete entity", async () => {
@@ -93,6 +107,8 @@ describe("api tests for /blogs", () => {
       .get(`${RouterPath.blogs}/${createdEntity2.id}`)
       .expect(HttpStatus.NotFound);
 
-    await request(app).get(RouterPath.blogs).expect(HttpStatus.Ok, []);
+    await request(app)
+      .get(RouterPath.blogs)
+      .expect(HttpStatus.Ok, emptyOutputValue);
   });
 });

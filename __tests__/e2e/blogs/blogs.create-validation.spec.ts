@@ -1,16 +1,23 @@
-import { Express } from "express";
+import type { Express } from "express";
 import request from "supertest";
-import { HttpStatus } from "../../../src/core/types/http-statuses.types";
-import { blogsTestManager } from "../utils/blogs.test-manager";
-import { BlogInput } from "../../../src/features/blogs/types/blogs.input.type";
-import { BlogView } from "../../../src/features/blogs/types/blogs.view.type";
 import { RouterPath } from "../../../src/core/constants";
+import { HttpStatus } from "../../../src/core/types/http-statuses.types";
+import type { Paginator } from "../../../src/core/types/paginator.type";
+import { defaultBlogsFilter } from "../../../src/features/blogs/constants/blogs.default-filter.constants";
+import type { BlogInput } from "../../../src/features/blogs/types/blogs.input.type";
+import type { BlogView } from "../../../src/features/blogs/types/blogs.view.type";
+import { blogsTestManager } from "../utils/blogs.test-manager";
 import { commonTestManager } from "../utils/common.test-manager";
 
 describe("create tests for /blogs", () => {
   let app: Express;
-  let createdEntity1: BlogView;
-  let createdEntity2: BlogView;
+  const emptyOutputValue: Paginator<BlogView> = {
+    items: [],
+    pagesCount: 0,
+    pageSize: defaultBlogsFilter.pageSize,
+    totalCount: 0,
+    page: 1,
+  };
 
   beforeAll(async () => {
     app = await commonTestManager.initApp();
@@ -30,7 +37,9 @@ describe("create tests for /blogs", () => {
 
     await blogsTestManager.createEntity(app, data, HttpStatus.BadRequest);
 
-    await request(app).get(RouterPath.blogs).expect(HttpStatus.Ok, []);
+    await request(app)
+      .get(RouterPath.blogs)
+      .expect(HttpStatus.Ok, emptyOutputValue);
   });
 
   it("shouldn't create entity with name field more than 15", async () => {
@@ -42,7 +51,9 @@ describe("create tests for /blogs", () => {
 
     await blogsTestManager.createEntity(app, data, HttpStatus.BadRequest);
 
-    await request(app).get(RouterPath.blogs).expect(HttpStatus.Ok, []);
+    await request(app)
+      .get(RouterPath.blogs)
+      .expect(HttpStatus.Ok, emptyOutputValue);
   });
 
   it("shouldn't create entity with empty description field", async () => {
@@ -54,7 +65,9 @@ describe("create tests for /blogs", () => {
 
     await blogsTestManager.createEntity(app, data, HttpStatus.BadRequest);
 
-    await request(app).get(RouterPath.blogs).expect(HttpStatus.Ok, []);
+    await request(app)
+      .get(RouterPath.blogs)
+      .expect(HttpStatus.Ok, emptyOutputValue);
   });
 
   it("shouldn't create entity with empty websiteUrl field", async () => {
@@ -66,7 +79,9 @@ describe("create tests for /blogs", () => {
 
     await blogsTestManager.createEntity(app, data, HttpStatus.BadRequest);
 
-    await request(app).get(RouterPath.blogs).expect(HttpStatus.Ok, []);
+    await request(app)
+      .get(RouterPath.blogs)
+      .expect(HttpStatus.Ok, emptyOutputValue);
   });
 
   it("shouldn't create entity with incorrect websiteUrl field - http protocol", async () => {
@@ -78,7 +93,9 @@ describe("create tests for /blogs", () => {
 
     await blogsTestManager.createEntity(app, data, HttpStatus.BadRequest);
 
-    await request(app).get(RouterPath.blogs).expect(HttpStatus.Ok, []);
+    await request(app)
+      .get(RouterPath.blogs)
+      .expect(HttpStatus.Ok, emptyOutputValue);
   });
 
   it("shouldn't create entity with incorrect websiteUrl field - no slashes", async () => {
@@ -90,6 +107,8 @@ describe("create tests for /blogs", () => {
 
     await blogsTestManager.createEntity(app, data, HttpStatus.BadRequest);
 
-    await request(app).get(RouterPath.blogs).expect(HttpStatus.Ok, []);
+    await request(app)
+      .get(RouterPath.blogs)
+      .expect(HttpStatus.Ok, emptyOutputValue);
   });
 });
