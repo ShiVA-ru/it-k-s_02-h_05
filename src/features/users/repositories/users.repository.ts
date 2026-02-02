@@ -1,4 +1,4 @@
-import { ObjectId } from "mongodb";
+import { ObjectId, type WithId } from "mongodb";
 import { usersCollection } from "../../../db/mongo";
 import type { UserDb } from "../types/users.db.type";
 
@@ -19,5 +19,13 @@ export const usersRepository = {
     }
 
     return true;
+  },
+
+  async findByLoginOrEmail(
+    loginOrEmail: string,
+  ): Promise<WithId<UserDb> | null> {
+    return usersCollection.findOne({
+      $or: [{ email: loginOrEmail }, { login: loginOrEmail }],
+    });
   },
 };

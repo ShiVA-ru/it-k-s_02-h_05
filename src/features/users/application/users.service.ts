@@ -1,7 +1,7 @@
+import { bcryptService } from "../../auth/application/bcrypt.service";
 import { usersRepository } from "../repositories/users.repository";
 import type { UserDb } from "../types/users.db.type";
 import type { UserInput } from "../types/users.input.type";
-import { bcryptService } from "./bcrypt.service";
 
 export const usersService = {
   async create(dto: UserInput): Promise<string> {

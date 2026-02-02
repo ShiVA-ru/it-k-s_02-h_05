@@ -5,6 +5,7 @@ import { blogsRouter } from "./features/blogs/routers/blogs.router";
 import { postsRouter } from "./features/posts/routers/posts.router";
 import { usersRouter } from "./features/users/routers/users.router";
 import { testingRouter } from "./testing/testing.router";
+import { authRouter } from "./features/auth/routers/auth.router";
 
 export const setupApp = (app: Express) => {
   app.use(express.json());
@@ -18,6 +19,7 @@ export const setupApp = (app: Express) => {
   app.use(RouterPath.posts, postsRouter);
   app.use(RouterPath.testing, testingRouter);
   app.use(RouterPath.users, usersRouter);
+  app.use(RouterPath.auth, authRouter);
 
   return app;
 };
