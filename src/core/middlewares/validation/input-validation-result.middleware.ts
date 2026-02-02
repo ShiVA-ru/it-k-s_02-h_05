@@ -1,10 +1,10 @@
-import { NextFunction, Request, Response } from "express";
-import { ValidationError, validationResult } from "express-validator";
-import { HttpStatus } from "../../types/http-statuses.types";
-import {
+import type { NextFunction, Request, Response } from "express";
+import { type ValidationError, validationResult } from "express-validator";
+import type {
   validationErrorsDto,
   validationErrorType,
 } from "../../types/errors.types";
+import { HttpStatus } from "../../types/http-statuses.types";
 
 export const createErrorMessages = (
   errors: validationErrorType[],

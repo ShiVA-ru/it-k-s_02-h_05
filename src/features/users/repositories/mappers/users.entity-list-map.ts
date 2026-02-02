@@ -4,7 +4,7 @@ import type { UserDb } from "../../types/users.db.type";
 import type { UserView } from "../../types/users.view.type";
 import { mapEntityToViewModel } from "./users.entity-map";
 
-export const mapBlogsToPaginatedView = (
+export const mapUsersToPaginatedView = (
   dbEntities: WithId<UserDb>[],
   meta: {
     page: number;

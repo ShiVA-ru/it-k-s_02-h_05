@@ -4,7 +4,10 @@ import { inputValidationResultMiddleware } from "../../../core/middlewares/valid
 import { idValidation } from "../../../core/middlewares/validation/params-id-validation.middleware";
 import { userInputDtoValidation } from "../validation/users.input-dto.validation.middleware";
 import { paginationSortingSearchValidation } from "../validation/users.query.validation.middleware";
+import { getUserHandler } from "./handlers/users.get.handler";
 import { getUserListHandler } from "./handlers/users.get-list.handler";
+import { createUserHandler } from "./handlers/users.create.handler";
+import { deleteUserHandler } from "./handlers/users.delete.handler";
 
 export const usersRouter = Router();
 
@@ -15,7 +18,7 @@ usersRouter
     "/",
     userInputDtoValidation,
     inputValidationResultMiddleware,
-    createBlogHandler,
+    createUserHandler,
   )
   .get(
     "/",
@@ -24,11 +27,11 @@ usersRouter
     getUserListHandler,
   )
 
-  .get("/:id", idValidation, inputValidationResultMiddleware, getBlogHandler)
+  .get("/:id", idValidation, inputValidationResultMiddleware, getUserHandler)
 
   .delete(
     "/:id",
     idValidation,
     inputValidationResultMiddleware,
-    deleteBlogHandler,
+    deleteUserHandler,
   );

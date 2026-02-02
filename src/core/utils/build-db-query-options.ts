@@ -1,3 +1,5 @@
+import type { SortDirection } from "../types/sort-direction.type";
+
 export type DbOptions = {
   skip: number;
   limit: number;
@@ -5,11 +7,19 @@ export type DbOptions = {
   filter?: any;
 };
 
+type SearchParams = { $regex: string; $options: string };
+
+type SearchRequest = {
+  name?: SearchParams;
+  login?: SearchParams;
+  email?: SearchParams;
+};
+
 export const buildDbQueryOptions = (queryDto: {
   pageNumber: number;
   pageSize: number;
   sortBy: string;
-  sortDirection: "asc" | "desc";
+  sortDirection: SortDirection;
   searchNameTerm?: string;
   searchLoginTerm?: string;
   searchEmailTerm?: string;
@@ -33,20 +43,16 @@ function createSearchRequest(
   searchLoginTerm?: string,
   searchEmailTerm?: string,
 ) {
-  let name, login, email;
+  const filter: SearchRequest = {};
   if (searchNameTerm) {
-    name = { $regex: searchNameTerm, $options: "i" };
+    filter.name = { $regex: searchNameTerm, $options: "i" };
   }
   if (searchLoginTerm) {
-    login = { $regex: searchLoginTerm, $options: "i" };
+    filter.login = { $regex: searchLoginTerm, $options: "i" };
   }
   if (searchEmailTerm) {
-    email = { $regex: searchEmailTerm, $options: "i" };
+    filter.email = { $regex: searchEmailTerm, $options: "i" };
   }
 
-  return {
-    name,
-    login,
-    email,
-  };
+  return filter;
 }

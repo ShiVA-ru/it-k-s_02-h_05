@@ -1,15 +1,15 @@
-import { Response } from "express";
-import { RequestWithParams } from "../../../../core/types/request.types";
-import { URIParamsId } from "../../../../core/types/uri-params.type";
+import type { Response } from "express";
 import { HttpStatus } from "../../../../core/types/http-statuses.types";
-import { blogsService } from "../../application/users.service";
+import type { RequestWithParams } from "../../../../core/types/request.types";
+import type { URIParamsId } from "../../../../core/types/uri-params.type";
+import { usersService } from "../../application/users.service";
 
-export async function deleteBlogHandler(
+export async function deleteUserHandler(
   req: RequestWithParams<URIParamsId>,
   res: Response,
 ) {
   try {
-    const isDeleted = await blogsService.deleteById(req.params.id);
+    const isDeleted = await usersService.deleteById(req.params.id);
 
     if (!isDeleted) {
       res.sendStatus(HttpStatus.NotFound);

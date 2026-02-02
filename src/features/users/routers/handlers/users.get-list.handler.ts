@@ -4,9 +4,9 @@ import { HttpStatus } from "../../../../core/types/http-statuses.types";
 import type { Paginator } from "../../../../core/types/paginator.type";
 import { usersQueryRepository } from "../../repositories/users.query.repository";
 import type { UsersQueryInput } from "../../types/users.query.type";
-import { UserView } from "../../types/users.view.type";
+import type { UserView } from "../../types/users.view.type";
 
-export async function getBlogListHandler(
+export async function getUserListHandler(
   req: Request,
   res: Response<Paginator<UserView>>,
 ) {

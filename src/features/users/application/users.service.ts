@@ -1,15 +1,19 @@
 import { usersRepository } from "../repositories/users.repository";
 import type { UserDb } from "../types/users.db.type";
 import type { UserInput } from "../types/users.input.type";
+import { bcryptService } from "./bcrypt.service";
 
 export const usersService = {
   async create(dto: UserInput): Promise<string> {
     const { login, password, email } = dto;
 
+    const passwordHash = await bcryptService.generateHash(password);
+    console.log(passwordHash);
+
     const newEntity: UserDb = {
       login,
       email,
-      password,
+      password: passwordHash,
       createdAt: new Date().toISOString(),
     };
 

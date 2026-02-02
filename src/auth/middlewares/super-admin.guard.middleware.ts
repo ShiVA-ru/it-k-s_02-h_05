@@ -1,7 +1,6 @@
-import { NextFunction, Request, Response } from "express";
-import { HttpStatus } from "../../core/types/http-statuses.types";
+import type { NextFunction, Request, Response } from "express";
 import config from "../../core/settings/config";
-import { log } from "node:console";
+import { HttpStatus } from "../../core/types/http-statuses.types";
 
 export const superAdminGuardMiddleware = (
   req: Request,
