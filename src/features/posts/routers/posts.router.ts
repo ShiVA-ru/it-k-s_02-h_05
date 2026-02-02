@@ -10,11 +10,11 @@ import { postInputDtoValidation } from "../validation/posts.input-dto.validation
 import { superAdminGuardMiddleware } from "../../../auth/middlewares/super-admin.guard.middleware";
 import { paginationSortingValidation } from "../validation/posts.query.validation.middleware";
 
-export const PostsRouter = Router();
+export const postsRouter = Router();
 
 //Заменить тип Response PostView на DTO
 
-PostsRouter
+postsRouter
   //CREATE
   .post(
     "/",

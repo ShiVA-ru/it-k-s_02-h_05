@@ -1,9 +1,9 @@
-import { ObjectId, WithId } from "mongodb";
-import { blogsCollection } from "../../../db/mongo";
-import { BlogDb } from "../types/blogs.db.type";
-import { BlogInput } from "../types/blogs.input.type";
-import { BlogsQueryInput } from "../types/blogs.query.type";
+import { ObjectId, type WithId } from "mongodb";
 import { buildDbQueryOptions } from "../../../core/utils/build-db-query-options";
+import { blogsCollection } from "../../../db/mongo";
+import type { BlogDb } from "../types/blogs.db.type";
+import type { BlogInput } from "../types/blogs.input.type";
+import type { BlogsQueryInput } from "../types/blogs.query.type";
 
 export const blogsRepository = {
   async create(dto: BlogDb): Promise<string> {
@@ -42,7 +42,7 @@ export const blogsRepository = {
     return res;
   },
 
-  async updateById(id: ObjectId, dto: BlogInput): Promise<Boolean> {
+  async updateById(id: ObjectId, dto: BlogInput): Promise<boolean> {
     const updateResult = await blogsCollection.updateOne(
       { _id: new ObjectId(id) },
       {
@@ -61,7 +61,7 @@ export const blogsRepository = {
     return true;
   },
 
-  async deleteById(id: string): Promise<Boolean> {
+  async deleteById(id: string): Promise<boolean> {
     const deleteResult = await blogsCollection.deleteOne({
       _id: new ObjectId(id),
     });

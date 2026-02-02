@@ -1,6 +1,6 @@
 import type { Express } from "express";
 import request from "supertest";
-import { RouterPath } from "../../../src/core/constants";
+import { RouterPath } from "../../../src/core/constants/router.constants";
 import { HttpStatus } from "../../../src/core/types/http-statuses.types";
 import type { BlogInput } from "../../../src/features/blogs/types/blogs.input.type";
 import type { BlogView } from "../../../src/features/blogs/types/blogs.view.type";

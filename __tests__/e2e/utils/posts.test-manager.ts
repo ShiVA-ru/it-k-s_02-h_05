@@ -4,7 +4,7 @@ import { setupApp } from "../../../src/setup-app";
 import { PostInput } from "../../../src/features/posts/types/posts.input.type";
 import { HttpStatus } from "../../../src/core/types/http-statuses.types";
 import { HttpStatusType } from "../../../src/core/types/http-statuses.types";
-import { RouterPath } from "../../../src/core/constants";
+import { RouterPath } from "../../../src/core/constants/router.constants";
 import { PostView } from "../../../src/features/posts/types/posts.view.type";
 import { commonTestManager } from "./common.test-manager";
 

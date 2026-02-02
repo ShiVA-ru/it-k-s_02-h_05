@@ -1,6 +1,6 @@
 import type { Express } from "express";
 import request from "supertest";
-import { RouterPath } from "../../../src/core/constants";
+import { RouterPath } from "../../../src/core/constants/router.constants";
 import { HttpStatus } from "../../../src/core/types/http-statuses.types";
 import type { Paginator } from "../../../src/core/types/paginator.type";
 import { defaultBlogsFilter } from "../../../src/features/blogs/constants/blogs.default-filter.constants";

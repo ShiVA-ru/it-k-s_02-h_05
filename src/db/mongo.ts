@@ -1,11 +1,13 @@
-import { Collection, Db, MongoClient } from "mongodb";
-import { BlogDb } from "../features/blogs/types/blogs.db.type";
-import { PostDb } from "../features/posts/types/posts.db.type";
+import { type Collection, type Db, MongoClient } from "mongodb";
 import config from "../core/settings/config";
+import type { BlogDb } from "../features/blogs/types/blogs.db.type";
+import type { PostDb } from "../features/posts/types/posts.db.type";
+import type { UserDb } from "../features/users/types/users.db.type";
 
 export let client: MongoClient;
 export let blogsCollection: Collection<BlogDb>;
 export let postsCollection: Collection<PostDb>;
+export let usersCollection: Collection<UserDb>;
 
 export async function runDB(url: string) {
   client = new MongoClient(url);
@@ -13,6 +15,7 @@ export async function runDB(url: string) {
 
   blogsCollection = db.collection<BlogDb>(config.blogCollectionName);
   postsCollection = db.collection<PostDb>(config.postCollectionName);
+  usersCollection = db.collection<UserDb>(config.userCollectionName);
 
   try {
     await client.connect();

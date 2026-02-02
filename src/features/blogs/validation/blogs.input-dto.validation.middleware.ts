@@ -1,5 +1,5 @@
 import { body } from "express-validator";
-import { URL_REGEX } from "../../../core/constants";
+import { URL_REGEX } from "../../../core/constants/regex.constants";
 
 const nameValidation = body("name")
   .trim()
