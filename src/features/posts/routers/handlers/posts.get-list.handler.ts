@@ -1,13 +1,10 @@
-import { Request, Response } from "express";
-import { HttpStatus } from "../../../../core/types/http-statuses.types";
-import { mapEntityToViewModel } from "../mappers/posts.entity-map";
-import { PostView } from "../../types/posts.view.type";
-import { postsRepository } from "../../repositories/posts.repository";
+import type { Request, Response } from "express";
 import { matchedData } from "express-validator";
-import { postsService } from "../../application/posts.service";
-import { PostsQueryInput } from "../../types/posts.query.type";
-import { mapPostsToPaginatedView } from "../mappers/posts.entity-list-map";
-import { Paginator } from "../../../../core/types/paginator.type";
+import { HttpStatus } from "../../../../core/types/http-statuses.types";
+import type { Paginator } from "../../../../core/types/paginator.type";
+import { postsQueryRepository } from "../../repositories/posts.query.repository";
+import type { PostsQueryInput } from "../../types/posts.query.type";
+import type { PostView } from "../../types/posts.view.type";
 
 export async function getPostListHandler(
   req: Request,
@@ -18,13 +15,8 @@ export async function getPostListHandler(
       locations: ["query"],
     });
 
-    const { items, totalCount } = await postsService.findAll(queryData);
+    const postsListOutput = await postsQueryRepository.findAll(queryData);
 
-    const postsListOutput = mapPostsToPaginatedView(items, {
-      pageSize: queryData.pageSize,
-      page: queryData.pageNumber,
-      totalCount,
-    });
     res.status(HttpStatus.Ok).json(postsListOutput);
   } catch (error) {
     console.error(error);

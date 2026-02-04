@@ -1,11 +1,10 @@
-import { Request, Response } from "express";
-import { HttpStatus } from "../../../../core/types/http-statuses.types";
+import type { Request, Response } from "express";
 import { matchedData } from "express-validator";
-import { Paginator } from "../../../../core/types/paginator.type";
-import { PostsQueryInput } from "../../../posts/types/posts.query.type";
-import { postsService } from "../../../posts/application/posts.service";
-import { mapPostsToPaginatedView } from "../../../posts/routers/mappers/posts.entity-list-map";
-import { PostView } from "../../../posts/types/posts.view.type";
+import { HttpStatus } from "../../../../core/types/http-statuses.types";
+import type { Paginator } from "../../../../core/types/paginator.type";
+import { postsQueryRepository } from "../../../posts/repositories/posts.query.repository";
+import type { PostsQueryInput } from "../../../posts/types/posts.query.type";
+import type { PostView } from "../../../posts/types/posts.view.type";
 
 export async function getBlogPostsListHandler(
   req: Request,
@@ -17,19 +16,15 @@ export async function getBlogPostsListHandler(
       locations: ["query"],
     });
 
-    const postsList = await postsService.findPostByBlogId(blogId, queryData);
+    const postsListOutput = await postsQueryRepository.findByBlogId(
+      blogId,
+      queryData,
+    );
 
-    if (!postsList) {
+    if (!postsListOutput) {
       return res.sendStatus(HttpStatus.NotFound);
     }
 
-    const { items, totalCount } = postsList;
-
-    const postsListOutput = mapPostsToPaginatedView(items, {
-      pageSize: queryData.pageSize,
-      page: queryData.pageNumber,
-      totalCount,
-    });
     res.status(HttpStatus.Ok).json(postsListOutput);
   } catch (error) {
     console.error(error);

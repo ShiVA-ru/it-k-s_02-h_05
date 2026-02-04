@@ -1,9 +1,7 @@
-import { ObjectId, type WithId } from "mongodb";
-import { buildDbQueryOptions } from "../../../core/utils/build-db-query-options";
+import { ObjectId } from "mongodb";
 import { blogsCollection } from "../../../db/mongo";
 import type { BlogDb } from "../types/blogs.db.type";
 import type { BlogInput } from "../types/blogs.input.type";
-import type { BlogsQueryInput } from "../types/blogs.query.type";
 
 export const blogsRepository = {
   async create(dto: BlogDb): Promise<string> {
@@ -12,37 +10,7 @@ export const blogsRepository = {
     return result.insertedId.toString();
   },
 
-  async findAll(queryDto: BlogsQueryInput): Promise<{
-    items: WithId<BlogDb>[];
-    totalCount: number;
-  }> {
-    const { skip, limit, sort, filter } = buildDbQueryOptions(queryDto);
-    const items = await blogsCollection
-      .find(filter)
-      .skip(skip)
-      .limit(limit)
-      .sort(sort)
-      .toArray();
-
-    const totalCount = await blogsCollection.countDocuments(filter);
-
-    return {
-      items,
-      totalCount,
-    };
-  },
-
-  async findOneById(_id: ObjectId): Promise<WithId<BlogDb> | null> {
-    const res = await blogsCollection.findOne({ _id });
-
-    if (!res) {
-      return null;
-    }
-
-    return res;
-  },
-
-  async updateById(id: ObjectId, dto: BlogInput): Promise<boolean> {
+  async updateById(id: string, dto: BlogInput): Promise<boolean> {
     const updateResult = await blogsCollection.updateOne(
       { _id: new ObjectId(id) },
       {
@@ -71,5 +39,15 @@ export const blogsRepository = {
     }
 
     return true;
+  },
+
+  async findOneById(id: string): Promise<BlogDb | null> {
+    const item = await blogsCollection.findOne({ _id: new ObjectId(id) });
+
+    if (!item) {
+      return null;
+    }
+
+    return item;
   },
 };

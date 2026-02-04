@@ -1,7 +1,7 @@
-import { Response } from "express";
-import { RequestWithParams } from "../../../../core/types/request.types";
-import { URIParamsId } from "../../../../core/types/uri-params.type";
+import type { Response } from "express";
 import { HttpStatus } from "../../../../core/types/http-statuses.types";
+import type { RequestWithParams } from "../../../../core/types/request.types";
+import type { URIParamsId } from "../../../../core/types/uri-params.type";
 import { blogsService } from "../../application/blogs.service";
 
 export async function deleteBlogHandler(

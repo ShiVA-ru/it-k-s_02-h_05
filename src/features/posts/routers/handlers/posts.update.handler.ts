@@ -1,11 +1,11 @@
-import { Response } from "express";
-import { RequestWithParamsAndBody } from "../../../../core/types/request.types";
-import { PostInput } from "../../types/posts.input.type";
-import { PostView } from "../../types/posts.view.type";
-import { validationErrorsDto } from "../../../../core/types/errors.types";
+import type { Response } from "express";
+import type { validationErrorsDto } from "../../../../core/types/errors.types";
 import { HttpStatus } from "../../../../core/types/http-statuses.types";
-import { URIParamsId } from "../../../../core/types/uri-params.type";
+import type { RequestWithParamsAndBody } from "../../../../core/types/request.types";
+import type { URIParamsId } from "../../../../core/types/uri-params.type";
 import { postsService } from "../../application/posts.service";
+import type { PostInput } from "../../types/posts.input.type";
+import type { PostView } from "../../types/posts.view.type";
 
 export async function updatePostHandler(
   req: RequestWithParamsAndBody<URIParamsId, PostInput>,

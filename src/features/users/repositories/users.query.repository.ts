@@ -9,17 +9,22 @@ import { mapEntityToViewModel } from "./mappers/users.entity-map";
 
 export const usersQueryRepository = {
   async findAll(queryDto: UsersQueryInput): Promise<Paginator<UserView>> {
-    const { skip, limit, sort, filter } = buildDbQueryOptions(queryDto);
-    console.log(
-      "skip:",
-      skip,
-      "limit:",
-      limit,
-      "sort:",
-      sort,
-      "filter",
-      filter,
-    );
+    const { skip, limit, sort } = buildDbQueryOptions(queryDto);
+    const searchConditions = [];
+
+    if (queryDto.searchLoginTerm) {
+      searchConditions.push({
+        login: { $regex: queryDto.searchLoginTerm, $options: "i" },
+      });
+    }
+    if (queryDto.searchEmailTerm) {
+      searchConditions.push({
+        email: { $regex: queryDto.searchEmailTerm, $options: "i" },
+      });
+    }
+
+    const filter = searchConditions.length ? { $or: searchConditions } : {};
+
     const items = await usersCollection
       .find(filter)
       .skip(skip)

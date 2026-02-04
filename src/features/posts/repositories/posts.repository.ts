@@ -1,8 +1,6 @@
-import { ObjectId, WithId } from "mongodb";
-import { PostDb } from "../types/posts.db.type";
+import { ObjectId } from "mongodb";
 import { postsCollection } from "../../../db/mongo";
-import { PostsQueryInput } from "../types/posts.query.type";
-import { buildDbQueryOptions } from "../../../core/utils/build-db-query-options";
+import type { PostDb } from "../types/posts.db.type";
 
 export const postsRepository = {
   async create(dto: PostDb): Promise<string> {
@@ -11,38 +9,7 @@ export const postsRepository = {
     return result.insertedId.toString();
   },
 
-  async findAll(queryDto: PostsQueryInput): Promise<{
-    items: WithId<PostDb>[];
-    totalCount: number;
-  }> {
-    const { skip, limit, sort, filter } = buildDbQueryOptions(queryDto);
-
-    const items = await postsCollection
-      .find(filter)
-      .skip(skip)
-      .limit(limit)
-      .sort(sort)
-      .toArray();
-
-    const totalCount = await postsCollection.countDocuments(filter);
-
-    return {
-      items,
-      totalCount,
-    };
-  },
-
-  async findOneById(id: string): Promise<WithId<PostDb> | null> {
-    const res = await postsCollection.findOne({ _id: new ObjectId(id) });
-
-    if (!res) {
-      return null;
-    }
-
-    return res;
-  },
-
-  async updateById(id: string, dto: PostDb): Promise<Boolean> {
+  async updateById(id: string, dto: PostDb): Promise<boolean> {
     const updateResult = await postsCollection.updateOne(
       { _id: new ObjectId(id) },
       {
@@ -63,7 +30,7 @@ export const postsRepository = {
     return true;
   },
 
-  async deleteById(id: string): Promise<Boolean> {
+  async deleteById(id: string): Promise<boolean> {
     const deleteResult = await postsCollection.deleteOne({
       _id: new ObjectId(id),
     });
@@ -85,32 +52,5 @@ export const postsRepository = {
     }
 
     return;
-  },
-
-  async findByBlogId(
-    blogId: string,
-    queryDto: PostsQueryInput,
-  ): Promise<{
-    items: WithId<PostDb>[];
-    totalCount: number;
-  }> {
-    // const { pageNumber, pageSize, sortBy, sortDirection } = queryDto;
-    const { skip, limit, sort } = buildDbQueryOptions(queryDto);
-
-    const filter = { blogId: blogId };
-
-    const items = await postsCollection
-      .find(filter)
-      .skip(skip)
-      .limit(limit)
-      .sort(sort)
-      .toArray();
-
-    const totalCount = await postsCollection.countDocuments(filter);
-
-    return {
-      items,
-      totalCount,
-    };
   },
 };

@@ -1,8 +1,8 @@
-import { WithId } from "mongodb";
-import { PostDb } from "../../types/posts.db.type";
+import type { WithId } from "mongodb";
+import type { Paginator } from "../../../../core/types/paginator.type";
+import type { PostDb } from "../../types/posts.db.type";
+import type { PostView } from "../../types/posts.view.type";
 import { mapEntityToViewModel } from "./posts.entity-map";
-import { Paginator } from "../../../../core/types/paginator.type";
-import { PostView } from "../../types/posts.view.type";
 
 export const mapPostsToPaginatedView = (
   dbEntities: WithId<PostDb>[],

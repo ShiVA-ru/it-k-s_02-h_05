@@ -1,12 +1,12 @@
-import { Response } from "express";
-import { RequestWithParamsAndBody } from "../../../../core/types/request.types";
-import { validationErrorsDto } from "../../../../core/types/errors.types";
+import type { Response } from "express";
+import type { validationErrorsDto } from "../../../../core/types/errors.types";
 import { HttpStatus } from "../../../../core/types/http-statuses.types";
-import { BlogPostInput } from "../../../posts/types/blogs-posts.input.type";
-import { PostView } from "../../../posts/types/posts.view.type";
+import type { RequestWithParamsAndBody } from "../../../../core/types/request.types";
+import type { URIParamsId } from "../../../../core/types/uri-params.type";
 import { postsService } from "../../../posts/application/posts.service";
-import { URIParamsId } from "../../../../core/types/uri-params.type";
-import { mapEntityToViewModel } from "../../../posts/routers/mappers/posts.entity-map";
+import { postsQueryRepository } from "../../../posts/repositories/posts.query.repository";
+import type { BlogPostInput } from "../../../posts/types/blogs-posts.input.type";
+import type { PostView } from "../../../posts/types/posts.view.type";
 
 export async function createBlogPostHandler(
   req: RequestWithParamsAndBody<URIParamsId, BlogPostInput>,
@@ -25,13 +25,13 @@ export async function createBlogPostHandler(
       return res.sendStatus(HttpStatus.NotFound);
     }
 
-    const createdEntity = await postsService.findOneById(insertedId);
+    const createdEntity = await postsQueryRepository.findOneById(insertedId);
 
     if (!createdEntity) {
       return res.sendStatus(HttpStatus.NotFound);
     }
 
-    res.status(HttpStatus.Created).json(mapEntityToViewModel(createdEntity));
+    res.status(HttpStatus.Created).json(createdEntity);
   } catch (error) {
     console.error(error);
     res.sendStatus(HttpStatus.InternalServerError);
