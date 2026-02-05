@@ -28,4 +28,19 @@ export const usersRepository = {
       $or: [{ email: loginOrEmail }, { login: loginOrEmail }],
     });
   },
+
+  async isExistByLoginOrEmail(
+    login: string,
+    email: string,
+  ): Promise<WithId<UserDb> | null> {
+    return usersCollection.findOne({
+      $or: [{ login }, { email }],
+    });
+  },
+
+  // async isExistByEmail(email: string): Promise<WithId<UserDb> | null> {
+  //   return usersCollection.findOne({
+  //     email,
+  //   });
+  // },
 };

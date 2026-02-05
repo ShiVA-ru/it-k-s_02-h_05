@@ -1,5 +1,5 @@
-import type { UserView } from "./users.view.type";
-
-export type UserInput = Omit<UserView, "id" | "createdAt"> & {
+export type UserInput = {
+  login: string;
+  email: string;
   password: string;
 };

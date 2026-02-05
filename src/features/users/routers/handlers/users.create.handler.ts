@@ -6,15 +6,26 @@ import { usersService } from "../../application/users.service";
 import { usersQueryRepository } from "../../repositories/users.query.repository";
 import type { UserInput } from "../../types/users.input.type";
 import type { UserView } from "../../types/users.view.type";
+import { usersRepository } from "../../repositories/users.repository";
+import { ResultStatus } from "../../../../core/types/result.code";
+import { resultCodeToHttpException } from "../../../../core/utils/result-code-to-http-exception";
 
 export async function createUserHandler(
   req: RequestWithBody<UserInput>,
-  res: Response<UserView | validationErrorType>,
+  res: Response<UserView | validationErrorType[]>,
 ) {
   try {
-    const insertedId = await usersService.create(req.body);
+    const result = await usersService.create(req.body);
 
-    const createdEntity = await usersQueryRepository.findOneById(insertedId);
+    if (result.status !== ResultStatus.Success || !result.data) {
+      return res
+        .status(resultCodeToHttpException(result.status))
+        .send(result.extensions);
+    }
+
+    const createdEntity = await usersQueryRepository.findOneById(
+      result.data.insertedId,
+    );
 
     if (!createdEntity) {
       return res.sendStatus(HttpStatus.NotFound);
