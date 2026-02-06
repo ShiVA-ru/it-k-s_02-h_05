@@ -2,13 +2,12 @@ import type { Response } from "express";
 import type { validationErrorType } from "../../../../core/types/errors.types";
 import { HttpStatus } from "../../../../core/types/http-statuses.types";
 import type { RequestWithBody } from "../../../../core/types/request.types";
+import { ResultStatus } from "../../../../core/types/result.code";
+import { resultCodeToHttpException } from "../../../../core/utils/result-code-to-http-exception";
 import { usersService } from "../../application/users.service";
 import { usersQueryRepository } from "../../repositories/users.query.repository";
 import type { UserInput } from "../../types/users.input.type";
 import type { UserView } from "../../types/users.view.type";
-import { usersRepository } from "../../repositories/users.repository";
-import { ResultStatus } from "../../../../core/types/result.code";
-import { resultCodeToHttpException } from "../../../../core/utils/result-code-to-http-exception";
 
 export async function createUserHandler(
   req: RequestWithBody<UserInput>,
